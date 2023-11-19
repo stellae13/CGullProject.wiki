@@ -1,3 +1,7 @@
+<h1>Cart Controller</h1>
+
+<h1>Inventory Controller</h1>
+
 <h1>Item Controller</h1>
 
 <h2>Item/GetAllItems()</h2> 
@@ -39,8 +43,3 @@
     <li>Success if all of the inputs are valid, failure otherwise</li>
     <li></li>
 </ul>
-
-<h1>Product Controller</h1>
-
-
-<h1>Inventory Controller</h1>
