@@ -1,45 +1,43 @@
-<h1>Cart Controller</h1>
+# Cart
+## /Cart/GetCart(cartId)
+- Type: GET
+- Response: All cart details, including totals
+- Expected input: cartId
+- Expected output: Array of Products, GetTotals(cartID)
 
-<h1>Inventory Controller</h1>
+## /Cart/CreateNewCart
 
-<h1>Item Controller</h1>
+## /Cart/GetTotals(CartId)
+- Type: GET
+- Response: Regular Total, Bundle Total, Total with Tax
+- Expected input: cartId
+- Expected output: Decimal array of size 3 with array[0] = Regular Total, array[1] = Bundle Total, and array[3] = total with tax
 
-<h2>Item/GetAllItems()</h2> 
-<ul>
-    <li>Type: GET</li>
-    <li>Response: Array of Items, empty array if none exist</li>
-    <li>Expected input: N/A</li>
-    <li>Expected output: JSON Array of all Items in our database</li>
-</ul>
+## /Cart/ProcessPayment(cartId, cardNumber, exp, cardholderName, cvc)
+- Type: POST
+- Expected input: cartID, cardNumber, exp, cardHolderName, cvc
+- Expected output: Success if all of the inputs are valid, failure otherwise
 
-<h2>Item/AddItemToCart(cartId, itemId, quantity)</h2>
-<ul>
-    <li>Type: POST/PUT (depends on your implementation)</li>
-    <li>Response: Success/Failure</li>
-    <li>Expected input: cartID, productID, quantity</li>
-    <li>Expected output: Success if userID exists, productID exists, quantity <= product.Stock</li>
-</ul>
+## /Cart/{Id}/Orders
 
-<h2>GetCart(cartId)</h2>
-<ul>
-    <li>Type: GET</li>
-    <li>Response: All cart details, including totals</li>
-    <li>Expected input: cartID</li>
-    <li>Expected output: Array of Products, GetTotals(cartID)</li>
-</ul>
 
-<h2>GetTotals(cartId)</h2>
-<ul>
-    <li>Type: GET</li>
-    <li>Response: Regular Total, Bundle Total, Total with Tax</li>
-    <li>Expected input: cartID</li>
-    <li>Expected output: Decimal array of size 3 with array[0] = Regular Total, array[1] = Bundle Total, and array[3] = total with tax</li>
-</ul>
+# Item
+## /Item/GetAllItems
+- Type: GET
+- Response: Array of Items, empty array if none exist
+- Expected input: N/A
+- Expected output: JSON Array of all Items in our database
 
-<h2>ProcessPayment(cartId, cardNumber, exp, cardholderName, cvc)</h2>
-<ul>
-    <li>Type: POST</li>
-    <li>Expected input: cartID, cardNumber, exp, cardHolderName, cvc</li>
-    <li>Success if all of the inputs are valid, failure otherwise</li>
-    <li></li>
-</ul>
+## /Item/AddItemToCart
+- Type: POST/PUT (depends on your implementation)
+- Response: Success/Failure
+- Expected input: cartID, productID, quantity
+- Expected output: Success if userID exists, productID exists, quantity <= product.Stock
+
+
+# Inventory
+## /Inventory/UpdateStock
+
+## /Inventory/ChangePrice
+
+## /Inventory/AddNewItem
